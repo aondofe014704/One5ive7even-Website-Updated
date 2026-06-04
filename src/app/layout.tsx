@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Fraunces, Outfit } from 'next/font/google';
 import './globals.css';
 
@@ -15,6 +15,11 @@ const outfit = Outfit({
   variable: '--font-outfit',
   display: 'swap',
 });
+
+/* ─── Viewport (themeColor belongs here in Next.js 13+) ───── */
+export const viewport: Viewport = {
+  themeColor: '#0a1f33',
+};
 
 /* ─── SEO Metadata ───────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -37,7 +42,6 @@ export const metadata: Metadata = {
       'Agro-produce export from Nigeria, merchandise sourcing, electronics supply, and international trade facilitation.',
     type: 'website',
   },
-  themeColor: '#0a1f33',
 };
 
 /* ─── JSON-LD structured data ────────────────────────────── */

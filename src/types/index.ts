@@ -34,6 +34,8 @@ export interface Service {
   title: string;
   body: string;
   chip: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface WhyItem {
@@ -45,6 +47,8 @@ export interface TradeCategory {
   k: string;
   title: string;
   body: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ContactInfo {

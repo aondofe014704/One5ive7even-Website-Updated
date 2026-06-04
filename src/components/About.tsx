@@ -1,8 +1,9 @@
+import Image from 'next/image';
 import { pillars } from '@/data/about';
 
 /**
- * About section — company description, value pillars,
- * and the animated SVG trade-flow visual.
+ * About section — write-up + value pillars on the left,
+ * fullcup.jpeg product photo on the right.
  */
 export default function About() {
   return (
@@ -10,7 +11,7 @@ export default function About() {
       <div className="wrap">
         <div className="about-grid">
 
-          {/* Left: copy + pillars */}
+          {/* ── Left: copy + pillars ── */}
           <div className="about-copy reveal">
             <span className="eyebrow">About One5ive7even</span>
             <h2 style={{ fontSize: 'clamp(2rem,4vw,3rem)', color: 'var(--navy)', marginTop: 14 }}>
@@ -50,51 +51,43 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right: visual card with SVG trade-flow */}
-          <div className="about-visual reveal">
-            <div className="ring r1" />
-            <div className="ring r2" />
+          {/* ── Right: fullcup product image ── */}
+          <div className="about-photo-stack reveal">
 
-            <svg
-              className="flow-svg"
-              viewBox="0 0 320 400"
-              preserveAspectRatio="xMidYMid meet"
-              aria-hidden="true"
-            >
-              {/* Trade path */}
-              <path
-                d="M70,110 C150,150 175,225 248,262"
-                fill="none"
-                stroke="rgba(201,162,39,.55)"
-                strokeWidth="1.5"
-                className="dash"
+            {/* Main image */}
+            <div className="about-photo-main">
+              <Image
+                src="/assets/fullcup.jpeg"
+                alt="Full clay cup — One5ive7even premium trade product"
+                fill
+                sizes="(max-width: 900px) 100vw, 45vw"
+                style={{ objectFit: 'cover', objectPosition: 'center' }}
+                priority
               />
-              {/* Nigeria node */}
-              <circle cx="70" cy="110" r="7" fill="#2a9e6b" />
-              <circle cx="70" cy="110" r="14" fill="none" stroke="rgba(42,158,107,.5)" strokeWidth="1" />
-              <text x="88" y="108" className="flow-pt" fill="#fff">Nigeria</text>
-              <text x="88" y="123" className="flow-pt" fill="rgba(255,255,255,.55)" style={{ fontSize: 9 }}>
-                Source &amp; origin
-              </text>
-              {/* Mid hub */}
-              <circle cx="160" cy="200" r="5" fill="#e6c14b" />
-              <text x="174" y="204" className="flow-pt" fill="rgba(230,193,75,.9)" style={{ fontSize: 10 }}>
-                Trade hub
-              </text>
-              {/* Global node */}
-              <circle cx="248" cy="262" r="7" fill="#e6c14b" />
-              <circle cx="248" cy="262" r="14" fill="none" stroke="rgba(201,162,39,.5)" strokeWidth="1" />
-              <text x="232" y="250" className="flow-pt" fill="#fff" textAnchor="end">Global markets</text>
-              <text x="232" y="264" className="flow-pt" fill="rgba(255,255,255,.55)" textAnchor="end" style={{ fontSize: 9 }}>
-                Buyers &amp; destinations
-              </text>
-            </svg>
+              {/* Badge overlay */}
+              <span className="badge">Nigeria ⇄ Global Markets</span>
 
-            <span className="badge">Nigeria ⇄ Global Markets</span>
-            <div className="vtext">
-              <b>Trade without borders.</b>
-              <span>Sourcing, logistics, and market access under one trusted name.</span>
+              {/* Bottom gradient caption overlay on the image */}
+              <div className="about-img-overlay">
+                <b>Trade without borders.</b>
+                <span>Sourcing, logistics &amp; market access — one trusted name.</span>
+              </div>
             </div>
+
+            {/* Floating stat card */}
+            <div className="about-stat-card">
+              <div className="about-stat-row">
+                <div className="about-stat">
+                  <b>Export</b>
+                  <span>Nigerian produce to global markets</span>
+                </div>
+                <div className="about-stat">
+                  <b>Import</b>
+                  <span>Quality goods into Nigeria</span>
+                </div>
+              </div>
+            </div>
+
           </div>
 
         </div>

@@ -1,7 +1,9 @@
+import Image from 'next/image';
 import { tradeCategories, productsDisclaimer } from '@/data/products';
 
 /**
  * Products / Trade Categories section on a dark navy-deep background.
+ * Cards with images show a product photo above the category text.
  */
 export default function Products() {
   return (
@@ -23,9 +25,25 @@ export default function Products() {
         <div className="cat-grid">
           {tradeCategories.map((cat) => (
             <div className="cat reveal" key={cat.k}>
-              <span className="k">{cat.k}</span>
-              <h4>{cat.title}</h4>
-              <p>{cat.body}</p>
+
+              {/* Product image — only on categories that have one */}
+              {cat.image && (
+                <div className="cat-img-wrap">
+                  <Image
+                    src={cat.image}
+                    alt={cat.imageAlt ?? cat.title}
+                    fill
+                    sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+              )}
+
+              <div className="cat-body">
+                <span className="k">{cat.k}</span>
+                <h4>{cat.title}</h4>
+                <p>{cat.body}</p>
+              </div>
             </div>
           ))}
         </div>
